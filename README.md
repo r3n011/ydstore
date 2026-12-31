@@ -7,9 +7,9 @@
 
 | 方式 | URL |
 | --- | --- |
-| GitHub Raw | `https://raw.githubusercontent.com/r3n011/ydstore/main/index.json` |
-| jsDelivr（国内推荐） | `https://cdn.jsdelivr.net/gh/r3n011/ydstore@main/index.json` |
-| GitHub Pages | `https://r3n011.github.io/ydstore/index.json` |
+| **GitHub Pages（官方源，推荐）** | `https://r3n011.github.io/ydstore/index.json` |
+| jsDelivr（国内备选） | `https://cdn.jsdelivr.net/gh/r3n011/ydstore@main/index.json` |
+| GitHub Raw（备用） | `https://raw.githubusercontent.com/r3n011/ydstore/main/index.json` |
 
 ## 仓库结构
 
