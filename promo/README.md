@@ -8,6 +8,7 @@
 | `stills/` | 8 张场景关键帧 |
 | `make_promo.py` | 渲染脚本（Pillow + numpy + imageio-ffmpeg；`--stills` 只出关键帧，`--mux-only` 只重做混音与封装） |
 | `make_vo_mimo.py` | 旁白生成：小米 MiMo TTS（`mimo-v2.5-tts`，`MIMO_API_KEY` 环境变量鉴权）优先，402/失败自动回退 Edge 神经语音 |
+| `视频简介.md` | 视频发布用简介：标题参考、长简介（含 8 步开发者入驻教程）、短视频短版、一句话极简版、章节时间轴 |
 
 在线观看 / 下载：
 
