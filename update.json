@@ -2,12 +2,12 @@
   "schema": 1,
   "versionCode": 12,
   "versionName": "0.12",
-  "publishedAt": "2027-01-01T04:35:51Z",
+  "publishedAt": "2027-01-01T04:47:05Z",
   "releaseUrl": "https://github.com/r3n011/ydstore/releases/tag/v0.12",
   "apk": {
     "name": "YdStore-0.12.apk",
     "size": 1178056,
-    "sha256": "38f93616e5a7e8ab1ed6f02db5589ea14a6e08594d73ade8cecf922faf1dd350",
+    "sha256": "7bbf49d39531f3cedbb683bd4548a663f7fbac79ebdb9b9aed305238a43665ed",
     "urls": [
       "https://github.com/r3n011/ydstore/releases/download/v0.12/YdStore-0.12.apk",
       "https://ghproxy.net/https://github.com/r3n011/ydstore/releases/download/v0.12/YdStore-0.12.apk",
