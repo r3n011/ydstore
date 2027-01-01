@@ -10,11 +10,12 @@
 ## 启动
 
 ```powershell
-python "D:\桌面\项目\盈利\ydstore\mcp\ydstore_mcp.py"
+# 以下路径按你的实际位置替换（工作区源码在 ydstore\mcp\，GitHub 仓库里在 <clone>\mcp\）
+python C:\ydstore\mcp\ydstore_mcp.py
 # 可选参数
-python ydstore_mcp.py --workspace D:\my-miniapps --repo D:\桌面\项目\盈利\ydstore\repo
-python ydstore_mcp.py --check-env     # 打印工作区 / 源仓库 / 模板 / 文档路径
-python ydstore_mcp.py --version
+python C:\ydstore\mcp\ydstore_mcp.py --workspace D:\YdStoreProjects --repo C:\ydstore\repo
+python C:\ydstore\mcp\ydstore_mcp.py --check-env     # 打印工作区 / 源仓库 / 模板 / 文档路径
+python C:\ydstore\mcp\ydstore_mcp.py --version
 ```
 
 | 环境变量 | 说明 | 默认值 |
@@ -33,11 +34,11 @@ python ydstore_mcp.py --version
     "servers": {
       "ydstore": {
         "type": "local",
-        "command": ["python", "D:\\桌面\\项目\\盈利\\ydstore\\mcp\\ydstore_mcp.py"],
+        "command": ["python", "C:\\ydstore\\mcp\\ydstore_mcp.py"],
         "protocol": "legacy",
-        "cwd": "D:\\桌面\\项目\\盈利",
+        "cwd": "C:\\ydstore",
         "environment": {
-          "YDSTORE_WORKSPACE": "D:\\my-miniapps"
+          "YDSTORE_WORKSPACE": "D:\\YdStoreProjects"
         }
       }
     }
@@ -45,7 +46,7 @@ python ydstore_mcp.py --version
 }
 ```
 
-> `protocol: "legacy"` 让 OpenCode 直接走经典 `initialize` 握手（不先探测 2026-07-28 的 `server/discover`），启动更快；不写也能回退兼容。改完配置保存即生效（OpenCode 会自动重载 MCP）。
+> 把 `C:\ydstore` 换成实际位置（用 GitHub 仓库副本时脚本在 `<clone>\mcp\ydstore_mcp.py`，`--repo` 可省略）。`protocol: "legacy"` 让 OpenCode 直接走经典 `initialize` 握手（不先探测 2026-07-28 的 `server/discover`），启动更快；不写也能回退兼容。改完配置保存即生效（OpenCode 会自动重载 MCP）。
 
 ### Claude Desktop（`claude_desktop_config.json`）
 
@@ -54,9 +55,9 @@ python ydstore_mcp.py --version
   "mcpServers": {
     "ydstore": {
       "command": "python",
-      "args": ["D:\\桌面\\项目\\盈利\\ydstore\\mcp\\ydstore_mcp.py"],
+      "args": ["C:\\ydstore\\mcp\\ydstore_mcp.py"],
       "env": {
-        "YDSTORE_WORKSPACE": "D:\\my-miniapps"
+        "YDSTORE_WORKSPACE": "D:\\YdStoreProjects"
       }
     }
   }
@@ -70,13 +71,13 @@ python ydstore_mcp.py --version
   "mcpServers": {
     "ydstore": {
       "command": "python",
-      "args": ["D:\\桌面\\项目\\盈利\\ydstore\\mcp\\ydstore_mcp.py", "--workspace", "D:\\my-miniapps"]
+      "args": ["C:\\ydstore\\mcp\\ydstore_mcp.py", "--workspace", "D:\\YdStoreProjects"]
     }
   }
 }
 ```
 
-> 没有系统 `python` 时把 `python` 换成 `py` 或 Python 解释器的绝对路径。Windows 下路径分隔符用 `\\`。
+> 把 `C:\ydstore` 换成实际位置。没有系统 `python` 时把 `python` 换成 `py` 或 Python 解释器的绝对路径。Windows 下路径分隔符用 `\\`。
 
 ## 工具（10 个）
 
@@ -127,7 +128,7 @@ ydstore_get_guide(section="quickstart")
 ## 自测
 
 ```powershell
-python "D:\桌面\项目\盈利\ydstore\mcp\selftest.py"
+python C:\ydstore\mcp\selftest.py
 ```
 
 自测覆盖：`initialize` → `tools/list` → `resources/list|read` → `prompts/list|get` → `get_guide` → `list_template` → `list_apps` → `suggest_appid` → `init_app`（含重复目录/越界写入/`manifest.json` 守卫）→ `read_file` / `write_file` → `validate`（成功 + 失败路径）→ `pack`（生成 `.ydapp` 并用 `pack_app.py` 独立复检 zip 内容与 `index.json`）→ `ping` / 未知方法。
