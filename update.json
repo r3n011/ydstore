@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "versionCode": 12,
+  "versionName": "0.12",
+  "publishedAt": "2027-01-01T04:34:21Z",
+  "releaseUrl": "https://github.com/r3n011/ydstore/releases/tag/v0.12",
+  "apk": {
+    "name": "YdStore-0.12.apk",
+    "size": 1178056,
+    "sha256": "3e4fb77a611a7c5e7d6ba3dbb6877af2314fd246313b63520d4856e88436dfae",
+    "urls": [
+      "https://github.com/r3n011/ydstore/releases/download/v0.12/YdStore-0.12.apk",
+      "https://ghproxy.net/https://github.com/r3n011/ydstore/releases/download/v0.12/YdStore-0.12.apk",
+      "https://gh-proxy.com/https://github.com/r3n011/ydstore/releases/download/v0.12/YdStore-0.12.apk"
+    ]
+  },
+  "changelog": [
+    "软件自更新：应用内检查 GitHub Releases，支持更新说明、下载进度与 SHA-256 校验后调起系统安装器",
+    "新增「极光笔尖」自适应图标（Android 13+ 主题图标）",
+    "设备页新增「检查更新」入口，关于面板可直接检查更新或打开 GitHub Releases",
+    "启动后静默检查新版本，发现更新自动弹出更新面板"
+  ]
+}
