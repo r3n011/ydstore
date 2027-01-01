@@ -9,9 +9,13 @@
   audio_mix.wav                旁白 + 配乐混音（48kHz 立体声）
   storyboard.md                分镜与文案
 
+旁白：先运行 `python make_vo_mimo.py`（小米 MiMo TTS 优先，余额不足/失败自动回退微软 Edge 神经语音）
+      生成 vo/01_hero.wav … vo/08_outro.wav，再跑本脚本重排时间轴。
 运行：python make_promo.py            （完整渲染）
       python make_promo.py --stills   （只出关键帧，检查画面）
+      python make_promo.py --mux-only （只重做混音 + 封装 + 分镜，复用 _video_only.mp4）
 """
+import json
 import math
 import os
 import sys
@@ -1269,11 +1273,11 @@ def build_audio(timeline, total):
     gain = 1.0 - 0.38 * env
     bgm = bgm[:n] * gain[:, None]
     mix = bgm + np.stack([vo_track, vo_track], axis=1) * 0.98
-    # 柔和限幅
-    mix = np.tanh(mix * 1.12) / 1.0
+    # 柔和限幅（留 ~1.5dB 余量，避免 AAC 编码后削波）
+    mix = np.tanh(mix * 1.05) * 0.88
     peak = float(np.abs(mix).max())
-    if peak > 0.97:
-        mix *= 0.97 / peak
+    if peak > 0.90:
+        mix *= 0.90 / peak
     write_wav(MIX_WAV, mix)
     print("audio mix:", MIX_WAV, f"{n / SR:.2f}s", f"peak={peak:.3f}")
     return MIX_WAV
@@ -1281,16 +1285,44 @@ def build_audio(timeline, total):
 
 def mux(exe, total):
     import subprocess
+    tmp_out = FINAL.with_name("_mux_tmp.mp4")
     cmd = [exe, "-y", "-i", str(VIDEO_ONLY), "-i", str(MIX_WAV), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
-           "-t", f"{total:.3f}", "-movflags", "+faststart", str(FINAL)]
+           "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp_out)]
     p = subprocess.run(cmd, capture_output=True)
     if p.returncode != 0:
         raise RuntimeError("ffmpeg mux failed: " + p.stderr.decode("utf-8", "replace")[-1200:])
+    try:
+        os.replace(str(tmp_out), str(FINAL))
+    except PermissionError:
+        # 目标文件被播放器占用：保留新文件为 -new.mp4 并提示
+        alt = FINAL.with_name(FINAL.stem + "-new" + FINAL.suffix)
+        if alt.exists():
+            alt.unlink()
+        os.replace(str(tmp_out), str(alt))
+        print("WARN: %s 被占用，新成片已保存为 %s（关闭播放器后可手动替换）" % (FINAL.name, alt.name))
+        print("final:", alt, f"{alt.stat().st_size} bytes")
+        return
     print("final:", FINAL, f"{FINAL.stat().st_size} bytes")
 
 
 def write_storyboard(timeline, total):
-    lines = ["# YdStore 宣传片分镜（0.12）", "", f"- 成片：`YdStore-promo-1080p.mp4` · 1920×1080 · 30fps · H.264 + AAC · 时长 {total:.1f}s", "- 生成脚本：`make_promo.py`（Pillow + numpy + imageio-ffmpeg）；旁白：`make_vo.ps1`（Windows SAPI Microsoft Kangkang）", "", "| # | 时间 | 场景 | 旁白 |", "| --- | --- | --- | --- |"]
+    meta = {}
+    try:
+        meta = json.loads((VO_DIR / "meta.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    engine = meta.get("engine", "?")
+    voices = sorted({v.get("voice", "") for v in meta.get("lines", {}).values() if v.get("voice")})
+    v = "/".join(voices) or "?"
+    if engine == "mimo":
+        vo_desc = f"小米 MiMo TTS（`mimo-v2.5-tts`，音色 {v}，自然语言风格指令）"
+    elif engine == "edge":
+        vo_desc = f"微软 Edge 神经语音（`{v}`）"
+    else:
+        vo_desc = f"混合：{engine}（{v}）"
+    lines = ["# YdStore 宣传片分镜（0.12）", "", f"- 成片：`YdStore-promo-1080p.mp4` · 1920×1080 · 30fps · H.264 + AAC · 时长 {total:.1f}s",
+             f"- 旁白：{vo_desc} · `make_vo_mimo.py`（小米 MiMo TTS 优先，余额不足/失败自动回退 Edge 神经语音）",
+             "- 渲染：`make_promo.py`（Pillow + numpy + imageio-ffmpeg；`--mux-only` 只重做混音与封装）", "", "| # | 时间 | 场景 | 旁白 |", "| --- | --- | --- | --- |"]
     titles = {"hero": "片头：极光笔尖新图标 + YdStore 品牌", "pain": "痛点：词典笔应用太少", "solution": "手机商店：壁纸取色 Material You", "connect": "C to C 直连 · 自动解锁", "install": "真实安装 / 卸载（0.11 真机日志）", "showcase": "已上架应用轮播", "dev": "开发者入驻：AI + MCP 终端的开发闭环", "outro": "片尾：官方源 / GitHub / 文档与 MCP"}
     for i, s in enumerate(timeline, 1):
         a, b = s["start"], s["start"] + s["dur"]
@@ -1312,7 +1344,7 @@ def main():
     if mode == "--stills":
         render_stills(timeline, ctx)
         return 0
-    if mode == "--audio-only":
+    if mode in ("--audio-only", "--mux-only"):
         import imageio_ffmpeg
         exe = imageio_ffmpeg.get_ffmpeg_exe()
         build_audio(timeline, total)

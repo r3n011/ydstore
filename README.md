@@ -5,7 +5,7 @@
 
 - 官网源：<https://r3n011.github.io/ydstore/>
 - GitHub：<https://github.com/r3n011/ydstore> · Releases：<https://github.com/r3n011/ydstore/releases>
-- 宣传片（71.7s / 1080p）：[`promo/YdStore-promo-1080p.mp4`](promo/YdStore-promo-1080p.mp4) · 海报 [`promo/poster.png`](promo/poster.png) · 分镜 [`promo/storyboard.md`](promo/storyboard.md)
+- 宣传片（62.3s / 1080p / 神经语音旁白）：[`promo/YdStore-promo-1080p.mp4`](promo/YdStore-promo-1080p.mp4) · 海报 [`promo/poster.png`](promo/poster.png) · 分镜 [`promo/storyboard.md`](promo/storyboard.md)
 - 开发者文档：[docs/开发者入驻.md](docs/开发者入驻.md)（运行环境、渲染写法、JS API、踩坑清单、打包上架、审核规范、FAQ、**AI + MCP**）
 
 ## 源地址（Base URL，末尾拼 `index.json` / `update.json`）
